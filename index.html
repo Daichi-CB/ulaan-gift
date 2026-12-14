@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>улаан.gift</title>
-<meta name="claude:search" content="A playful cyber-themed greeting page in Mongolian. Opening it shows a mock red 'system breach' screen with a scrolling terminal and progress bar, which turns out to be a joke and then reveals a respectful thank-you letter to a colleague. Neon red on black, like a hacker movie terminal or a prank e-card.">
+<meta name="claude:search" content="A playful cyber-themed greeting page in Mongolian. Opening it shows a mock red 'system breach' screen with a scrolling terminal and progress bar, which turns out to be a joke; a short, easy riddle then unlocks a respectful thank-you letter to a colleague. Neon red on black, like a hacker movie terminal or a prank e-card.">
 <style>
 :root{color-scheme:dark;--bg:#07090c;--ink:#f2e9ea;--dim:#c9a9ac;--red:#ff2d3f;--ok:#7dff9e;--line:#4a1a1f}
 *{box-sizing:border-box;min-width:0}
@@ -50,12 +50,36 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <style>
 #joke{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
 #joke h2{font-size:clamp(34px,10vw,52px);color:var(--red);text-shadow:0 0 30px #ff2d3f88}
-#joke p{margin:0;color:var(--dim);max-width:30ch}
+#joke p{margin:0;color:var(--dim);max-width:32ch}
+.lock{width:100%;max-width:400px;border:1px solid var(--line);border-radius:14px;padding:20px;background:#0d0607;display:flex;flex-direction:column;gap:12px;text-align:left}
+.lock .q{font-size:12px;letter-spacing:.2em;color:var(--red)}
+.lock p{max-width:none;color:#e6d6d8;font-size:15px}
+.code{display:block;text-align:center;font:700 18px/1.6 Arial,sans-serif;color:#fff;background:#1a0a0c;border:1px dashed var(--line);border-radius:10px;padding:12px}
+#f{display:flex;gap:8px}
+#f input{flex:1;font:700 18px Arial,sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:#07090c;color:#fff}
+#f input:focus-visible{outline:none;border-color:var(--red)}
+#msg{min-height:1.5em;font-size:14px}
+#msg.bad{color:var(--red)}#msg.good{color:var(--ok)}
+#hint{background:transparent;color:var(--dim);border-color:var(--line);box-shadow:none;align-self:flex-start;min-height:44px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <section id="joke" class="wrap hide">
   <h2>Тоглоом шүү!</h2>
-  <p>Ямар ч халдлага байхгүй. Зөвхөн танд зориулсан нэгэн захидал ирсэн байна.</p>
-  <button id="open" type="button">Захидлыг нээх</button>
+  <p>Ямар ч халдлага байхгүй. Гэхдээ танд ирсэн захидал шифрлэгдсэн байна.</p>
+  <div class="lock" id="lock">
+    <div class="q">// ШИФР ТАЙЛАХ ДААЛГАВАР</div>
+    <p>Нууц үг нь энэ оньсогын хариу:</p>
+    <span class="code">Хөлөг онгоцыг ч удирддаг,<br>Цэрэгт ч бас байдаг.<br>Таны мөрөн дээр ч бий.<br>Би юу вэ?</span>
+    <div id="f">
+      <label for="ans" class="sr">Нууц үг</label>
+      <input id="ans" placeholder="Хариулт…" autocomplete="off" enterkeyhint="go">
+      <button id="go" type="button">Тайлах</button>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <button id="hint" type="button">Сэжүүр авах</button>
+  </div>
 </section>
 
 <style>
@@ -66,7 +90,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tag{font-size:12px;letter-spacing:.2em;color:var(--red)}
 #letter h1{font-size:clamp(30px,9vw,44px);color:#fff;text-shadow:0 0 22px #ff2d3f66;margin-top:6px}
 .greet{font-size:19px;font-weight:600;color:#fff;margin:0}
-.greet span{color:var(--red)}
 .body p{margin:0 0 14px;color:#e6d6d8;font-size:15px;line-height:1.75}
 .vals{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(255,45,63,.05);display:flex;flex-direction:column;gap:10px;font-size:13px}
 .v{display:grid;grid-template-columns:105px minmax(0,1fr) 40px;gap:10px;align-items:center}
@@ -85,7 +108,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       <div class="tag">// ЗАХИДАЛ #15</div>
       <h1>Танд зориулав</h1>
     </div>
-    <p class="greet">Эрхэм хүндэт Ахмад <span>[НЭР]</span> танаа,</p>
+    <p class="greet">Эрхэм хүндэт Ахмад Л.Алтанхуяг танаа,</p>
     <div class="body">
       <p>Хамтдаа ажилласан өдөр бүрт таны мэргэжлийн ур чадвар, тууштай хандлага, шийдвэртэй байдал манай хамт олныг урагшлуулж ирсэнд чин сэтгэлээсээ талархаж байна.</p>
       <p>Улаан өнгө бол эр зориг, эрч хүч, нөхөрлөл, хайр, амжилтын өнгө. Энэ бүхнийг танд бүрэн ачаалалтайгаар илгээж байна.</p>
@@ -93,8 +116,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     </div>
     <div class="vals" id="vals"><div style="letter-spacing:.2em;color:var(--dim);font-size:11px">УЛААН.GIFT — АГУУЛГА</div></div>
     <div class="sign">
-      <div>Хүндэтгэсэн,<strong>[ТАНЫ НЭР]</strong></div>
-      <div style="text-align:right">ОГНОО: 2026.12.14<br><span style="color:var(--red)">END_OF_MESSAGE</span></div>
+      <div>Хүндэтгэсэн,<strong>None</strong></div>
+      <div style="text-align:right">ОГНОО: 2026.12.15<br><span style="color:var(--red)">END_OF_MESSAGE</span></div>
     </div>
   </div></div>
 </section>
@@ -140,13 +163,35 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   document.getElementById('vals').insertAdjacentHTML('beforeend',
     vals.map(v => `<div class="v"><b>${v}</b><i></i><em>100%</em></div>`).join(''));
 
-  document.getElementById('open').addEventListener('click', () => {
+  const msg = document.getElementById('msg'), ans = document.getElementById('ans'), lock = document.getElementById('lock');
+  const fails = ['ХАНДАЛТ ХОРИГЛОГДЛОО. Дахин оролдоно уу.',
+    'Буруу. Сэжүүр: энэ бол цол.',
+    'Дахиад л буруу. Сэжүүр: А _ _ _ Д',
+    'Систем тусалъя: хариулт нь АХМАД.'];
+  let tries = 0;
+  document.getElementById('hint').addEventListener('click', () => {
+    msg.className = ''; msg.textContent = 'Сэжүүр: энэ бол таны цол. Таван үсэгтэй, «А» үсгээр эхэлдэг.';
+  });
+  const check = () => {
+    const v = ans.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (['ахмад','ахмад цол','ахмадаа','captain','ahmad','akhmad'].includes(v.replace(/[.!]/g, ''))) {
+      msg.className = 'good'; msg.textContent = 'ХАНДАЛТ ЗӨВШӨӨРӨГДЛӨӨ. Шифр тайлагдлаа.';
+      setTimeout(openLetter, 1100);
+    } else {
+      msg.className = 'bad'; msg.textContent = fails[Math.min(tries, fails.length - 1)]; tries++;
+      lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake');
+      ans.select();
+    }
+  };
+  document.getElementById('go').addEventListener('click', check);
+  ans.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+  function openLetter() {
     document.getElementById('joke').classList.add('hide');
     const l = document.getElementById('letter');
     l.classList.remove('hide');
     window.scrollTo(0, 0);
     setTimeout(() => l.querySelectorAll('.v i').forEach(b => b.style.setProperty('--w', '100%')), 200);
-  });
+  }
 }
 </script>
 </body>
